@@ -468,3 +468,72 @@ p,li,.project-summary,.work-info p,.about-copy p,.signature-copy p,.project-cont
  .hero h1{letter-spacing:-.065em}
  .section-head h2{letter-spacing:-.045em}
 }
+
+
+/* READABLE TYPOGRAPHY PASS — keep cyberpunk colors, normalize all lettering */
+:root{
+ --font-display:"Inter","Noto Sans SC","Microsoft YaHei",sans-serif;
+ --font-ui:"Inter","Noto Sans SC","Microsoft YaHei",sans-serif;
+ --font-cn:"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+}
+html,body{
+ font-family:var(--font-ui)!important;
+ font-weight:400;
+ letter-spacing:0;
+ font-feature-settings:normal;
+}
+h1,h2,h3,h4,h5,h6,
+.hero h1,.section-head h2,.manifesto-copy,
+.signature-copy h2,.about-copy h2,.contact h2,
+.project-hero h1,.project-content h2,
+.work-info h3,.project-list h3,.exp-row h3,.skill h3{
+ font-family:var(--font-cn)!important;
+ font-weight:700;
+ letter-spacing:-.025em;
+ font-feature-settings:normal;
+}
+.hero h1{
+ font-size:clamp(64px,10vw,136px);
+ line-height:1.08;
+ letter-spacing:-.045em;
+ font-weight:800;
+}
+.hero h1 .outline{
+ -webkit-text-stroke:1px #00f5ff;
+}
+p,li,span,button,a,input,label,
+.project-summary,.work-info p,.about-copy p,
+.signature-copy p,.project-content p,.project-content li{
+ font-family:var(--font-cn)!important;
+ letter-spacing:0;
+ font-feature-settings:normal;
+}
+body{line-height:1.65}
+.hero-lead,.project-summary{font-size:16px;line-height:1.9}
+.eyebrow,.brand,.brand span,.nav-links,.nav-cta,.availability,.ticker,
+.hero-art-label,.hero-aside strong,.hero-stamp,.work-meta,.cover-no,
+.cover-art small,.tag,.index,.signature-index,.stage-caption,.stage-coordinate,
+.metric span,.skill .index,.exp-date,.footer,.crumb,.project-kicker,
+.fact span,.project-side,.project-list small,.filter-btn{
+ font-family:"Inter","Noto Sans SC",sans-serif!important;
+ font-weight:500;
+ letter-spacing:.045em;
+ text-transform:none;
+}
+.brand{letter-spacing:.01em}
+.nav-links{letter-spacing:0}
+.eyebrow,.project-kicker,.work-meta,.cover-no,.cover-art small,.crumb,.fact span{
+ letter-spacing:.07em;
+}
+.work-info h3{font-size:23px;line-height:1.45}
+.section-head h2,.signature-copy h2{font-weight:750;letter-spacing:-.035em}
+.about-copy h2,.contact h2{line-height:1.2;letter-spacing:-.04em}
+.project-hero h1{line-height:1.15;letter-spacing:-.04em}
+.project-content h2{line-height:1.35;letter-spacing:-.025em}
+.filter-btn{font-size:12px}
+.work-meta,.fact span,.project-side,.footer{font-size:10px}
+@media(max-width:520px){
+ .hero h1{font-size:clamp(54px,12vw,78px);letter-spacing:-.035em;line-height:1.12}
+ .section-head h2{letter-spacing:-.025em}
+ .nav-links a{font-size:10px}
+}
