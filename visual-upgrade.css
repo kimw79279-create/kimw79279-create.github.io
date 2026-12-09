@@ -221,3 +221,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Featured creator cover: real work replaces abstract placeholder art. */
+.hero-art.hero-portrait{right:3%;top:132px;width:min(31vw,390px);height:auto;aspect-ratio:3/4;opacity:1;transform:none!important;border:1px solid rgba(153,190,218,.28);padding:8px;background:rgba(9,16,29,.72);box-shadow:0 24px 80px rgba(0,0,0,.32);overflow:hidden}
+.hero-art.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-art.hero-portrait:before,.hero-art.hero-portrait:after{display:none!important}
+.hero h1{max-width:690px;margin-right:36%;font-size:clamp(62px,8.2vw,112px)}
+.hero-stamp{display:none}
+@media(max-width:900px){.hero-art.hero-portrait{right:0;top:180px;width:min(34vw,300px)}.hero h1{max-width:620px;margin-right:28%;font-size:clamp(54px,8vw,88px)}}
+@media(max-width:680px){.hero{padding-top:80px}.hero-art.hero-portrait{position:relative;right:auto;top:auto;width:min(76vw,340px);margin:34px auto 0}.hero h1{margin:44px 0 24px;max-width:100%;font-size:clamp(54px,15vw,82px)}.hero-bottom{grid-template-columns:1fr}.hero-aside{display:none}}
