@@ -415,3 +415,56 @@ a{color:inherit}
  .hero-orb{animation:none}
  .ticker-track{animation:none}
 }
+
+
+/* CYBER TYPOGRAPHY SYSTEM — Orbitron / Space Grotesk / Noto Sans SC */
+:root{
+ --font-display:"Orbitron","Noto Sans SC",sans-serif;
+ --font-ui:"Space Grotesk","Noto Sans SC",sans-serif;
+ --font-cn:"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+body{
+ font-family:var(--font-ui);
+ font-weight:400;
+ letter-spacing:.005em;
+ font-feature-settings:"ss01" on;
+}
+h1,h2,h3,.manifesto-copy,.about-copy h2,.contact h2,.project-hero h1,.project-content h2{
+ font-family:var(--font-cn);
+ font-weight:800;
+ letter-spacing:-.055em;
+}
+.hero h1{
+ font-family:var(--font-cn);
+ font-weight:900;
+ letter-spacing:-.075em;
+ line-height:.98;
+}
+.hero h1 .outline{font-weight:900;-webkit-text-stroke:1.8px #00f5ff}
+.section-head h2,.signature-copy h2{font-weight:900;letter-spacing:-.065em}
+.work-info h3,.project-list h3,.exp-row h3,.skill h3{font-family:var(--font-cn);font-weight:700;letter-spacing:-.035em}
+p,li,.project-summary,.work-info p,.about-copy p,.signature-copy p,.project-content p,.project-content li{
+ font-family:var(--font-cn);
+ font-weight:400;
+ letter-spacing:.015em;
+}
+.eyebrow,.brand,.brand span,.nav-links,.nav-cta,.availability,.ticker,.hero-art-label,
+.hero-aside strong,.hero-stamp,.work-meta,.cover-no,.cover-art small,.tag,.index,
+.signature-index,.stage-caption,.stage-coordinate,.metric span,.skill .index,.exp-date,
+.footer,.crumb,.project-kicker,.fact span,.project-side,.project-list small,.filter-btn{
+ font-family:var(--font-display);
+ letter-spacing:.09em;
+}
+.eyebrow,.project-kicker,.work-meta,.cover-no,.cover-art small,.crumb,.fact span{
+ text-transform:uppercase;
+}
+.nav-links a,.nav-cta,.filter-btn,.tag{font-weight:600}
+.hero-lead{font-size:17px;line-height:1.95}
+.work-info h3{font-size:25px;line-height:1.4}
+.about-copy h2{line-height:1.22}
+.project-hero h1{line-height:1.12}
+.project-content h2{line-height:1.25}
+@media(max-width:520px){
+ .hero h1{letter-spacing:-.065em}
+ .section-head h2{letter-spacing:-.045em}
+}
