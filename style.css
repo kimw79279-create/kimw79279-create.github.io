@@ -183,3 +183,35 @@ body{background-image:radial-gradient(ellipse at 82% 4%,#d9ff5410,transparent 28
 @media(max-width:800px){.hero{min-height:730px;padding-top:78px}.hero h1{font-size:clamp(76px,15vw,118px);margin:74px 0 40px}.hero-art{width:72vw;height:390px;right:-8%;top:155px;opacity:.55}.cover{height:300px}.about-visual{min-height:370px}}
 @media(max-width:520px){.hero{min-height:690px;padding-top:64px}.hero h1{font-size:clamp(66px,16vw,88px);margin-top:80px}.hero-art{top:170px;right:-22%;opacity:.44}.cover{height:270px}.about-visual{min-height:310px}.availability{font-size:8px;padding:8px 10px}.scroll-progress{height:2px}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.dot{animation:none}.reveal-ready{opacity:1;transform:none;filter:none;transition:none}.hero-art,.cover,.cover-art,.cover-art strong{transition:none}}
+
+
+/* FIFTH PASS — full case-study editorial system */
+.project-hero{position:relative;isolation:isolate;overflow:hidden;background:#10130f;color:#f1f0e9;border:0;padding:54px 0 0}
+.project-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 36%,#3b4c2b 0,transparent 34%),linear-gradient(130deg,#10130f 38%,#171d14 100%)}
+.project-hero:after{content:"";position:absolute;z-index:-1;width:42vw;aspect-ratio:1;right:-12vw;top:0;border:1px solid #d9ff5433;border-radius:50%;box-shadow:0 0 0 36px #d9ff5408,0 0 0 72px #d9ff5406;pointer-events:none}
+.project-hero .crumb{color:#a7ac9d;margin-bottom:70px}
+.project-hero .crumb a:hover{color:var(--acid)}
+.project-kicker{color:var(--acid);font-size:10px}
+.project-hero h1{max-width:1050px;font-size:clamp(56px,9vw,118px);line-height:.94;color:#f5f4ec;margin:30px 0}
+.project-summary{color:#c0c4b7;max-width:720px;font-size:16px}
+.project-banner{height:clamp(280px,39vw,500px);margin-top:55px;border:1px solid #d9ff5433;box-shadow:0 30px 90px #0005}
+.project-banner .cover-art{background-color:#1b2118}
+.project-banner .cover-no,.project-banner .cover-art small{color:#e5efcf}
+.project-facts{position:relative;z-index:2;background:#171b14;border:1px solid #ffffff1a;border-top:0;padding:28px 26px 30px;margin-bottom:0}
+.fact span{color:#9ea694;letter-spacing:.12em}
+.fact b{color:#f0f0e7;font-size:13px}
+.project-body{padding-top:92px;padding-bottom:90px;grid-template-columns:210px minmax(0,780px);justify-content:space-between;gap:60px}
+.project-side{position:sticky;top:120px;align-self:start;color:#8a8f82;letter-spacing:.1em;line-height:2.2}
+.project-content section{padding:0 0 42px;margin-bottom:42px;border-bottom:1px solid var(--line)}
+.project-content section .eyebrow{color:#899047;letter-spacing:.15em;margin-bottom:18px}
+.project-content h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.07em;line-height:1.1;margin-bottom:18px}
+.project-content p,.project-content li{font-size:15px;line-height:2.05;color:#53584f}
+.project-content p{max-width:720px}
+.note{border:1px solid #dedbd0;border-left:4px solid var(--orange);background:#e9e7df;padding:22px 24px;font-size:13px;line-height:2}
+.project-list a{background:#f7f6f0;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.project-list a:hover{background:var(--acid)}
+.project-list h3{font-size:24px;letter-spacing:-.055em}
+.project-nav{margin-top:28px;border-color:#c9c8bd}
+.project-nav a{padding:8px 0}
+@media(max-width:800px){.project-hero{padding-top:38px}.project-hero .crumb{margin-bottom:45px}.project-hero h1{font-size:clamp(52px,10vw,82px)}.project-banner{height:300px}.project-body{padding-top:60px;padding-bottom:60px}.project-side{position:static}.project-content h2{font-size:30px}}
+@media(max-width:520px){.project-hero .crumb{margin-bottom:38px}.project-hero h1{font-size:50px}.project-summary{font-size:14px}.project-banner{height:250px;margin-top:35px}.project-facts{padding:20px 16px;gap:18px 10px}.fact b{font-size:11px}.project-body{padding-top:48px}.project-content section{padding-bottom:30px;margin-bottom:30px}.project-content p,.project-content li{font-size:13px}.project-list a{min-height:145px}}
