@@ -79,3 +79,30 @@ body{background:var(--paper)}
 @media(max-width:800px){.hero{min-height:730px;padding:78px 0 55px}.hero h1{font-size:clamp(76px,15vw,118px);margin:74px 0 40px}.hero-art{width:72vw;height:390px;right:-8%;top:155px;opacity:.55}.hero-orb{width:290px;height:290px}.hero-stamp{bottom:165px;right:5%;width:92px;height:92px}.manifesto{padding:65px 0}.manifesto-inner{grid-template-columns:1fr;gap:20px}.manifesto-foot{grid-column:1}.section{padding:85px 0}.cover{height:300px}.about-visual{min-height:370px}}
 @media(max-width:520px){.nav{height:66px}.nav-links{gap:11px}.nav-links a{font-size:9px}.hero{min-height:690px;padding-top:64px}.hero h1{font-size:clamp(66px,16vw,88px);margin-top:80px}.hero-art{top:170px;right:-22%;opacity:.44}.hero-orb{width:245px;height:245px}.hero-stamp{bottom:185px;width:76px;height:76px;font-size:8px}.hero-stamp b{font-size:18px}.hero-lead{font-size:15px}.hero-aside{font-size:10px}.manifesto-copy{font-size:39px}.manifesto-foot{font-size:8px}.section{padding:72px 0}.cover{height:270px}.about-visual{min-height:310px}.contact{padding:34px 25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* CREATIVE SIGNATURE / THIRD PASS */
+.signature{background:#10120f;color:#f2f0e8;padding:120px 0 130px;overflow:hidden}
+.signature-grid{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:7vw}
+.signature-copy h2{font-size:clamp(48px,6.8vw,86px);line-height:1.02;letter-spacing:-.09em;margin:36px 0 25px}
+.signature-copy h2 span{color:var(--acid)}
+.signature-copy p{max-width:380px;color:#aeb2a5;font-size:14px;line-height:2}
+.signature-index{display:flex;gap:18px;margin-top:45px;font:10px "DM Mono";color:var(--acid);letter-spacing:.08em;flex-wrap:wrap}
+.signature-stage{height:520px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 50%,#2c3a27 0,#151c14 35%,#10120f 72%);border:1px solid #ffffff1a;isolation:isolate}
+.stage-grid{position:absolute;inset:-30%;opacity:.18;background-image:linear-gradient(#d9ff5426 1px,transparent 1px),linear-gradient(90deg,#d9ff5426 1px,transparent 1px);background-size:42px 42px;transform:perspective(500px) rotateX(58deg) scale(1.4);animation:gridDrift 18s linear infinite}
+.stage-core{position:absolute;width:190px;height:190px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4ffd0,#c9e85c 12%,#6b853c 36%,#1d281a 70%);box-shadow:0 0 70px #d9ff5440,inset -20px -20px 40px #0008;animation:corePulse 6s ease-in-out infinite}
+.stage-ring{position:absolute;width:82%;height:36%;left:9%;top:32%;border:1px solid #d9ff54a0;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 22px #d9ff5420;animation:ringRotate 16s linear infinite}
+.ring-b{width:68%;height:60%;left:16%;top:20%;border-color:#ff775b99;transform:rotate(58deg);animation-duration:22s;animation-direction:reverse}
+.stage-beam{position:absolute;left:50%;top:-10%;width:1px;height:120%;background:linear-gradient(transparent,#d9ff54,#ff765a,transparent);transform:rotate(38deg);opacity:.65;filter:blur(.4px)}
+.stage-caption{position:absolute;left:28px;bottom:28px;font:10px/1.8 "DM Mono";letter-spacing:.13em;color:#d9ff54}
+.stage-coordinate{position:absolute;right:28px;top:28px;text-align:right;font:9px/1.8 "DM Mono";letter-spacing:.1em;color:#aeb2a5}
+@keyframes ringRotate{to{rotate:360deg}}@keyframes corePulse{0%,100%{scale:1}50%{scale:1.08}}@keyframes gridDrift{to{background-position:42px 42px}}
+.work-filters{display:flex;gap:10px;flex-wrap:wrap;margin:-18px 0 38px}
+.filter-btn{appearance:none;border:1px solid var(--line);background:transparent;padding:11px 17px;border-radius:99px;color:var(--ink);font:11px "DM Mono";cursor:pointer;transition:.25s}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter-btn span{color:var(--acid);margin-left:8px}
+.work-card.is-hidden{display:none}
+.work-card{transition:opacity .3s,transform .3s}
+.work-card.is-hidden{opacity:0;transform:scale(.98)}
+@media(max-width:800px){.signature{padding:82px 0}.signature-grid{grid-template-columns:1fr;gap:40px}.signature-stage{height:390px}.stage-core{width:145px;height:145px}}
+@media(max-width:520px){.signature-stage{height:330px}.stage-caption{left:16px;bottom:16px}.stage-coordinate{right:16px;top:16px}.work-filters{gap:7px}.filter-btn{padding:9px 12px;font-size:10px}}
+.reveal-ready{opacity:.01;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal-ready.revealed{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.reveal-ready{opacity:1;transform:none;transition:none}}
