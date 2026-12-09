@@ -428,3 +428,41 @@ h1,h2,h3,h4,h5,h6,strong,b,.brand,.nav-cta,.filter-btn{
 .eyebrow,.index,.tag,.nav-meta,.project-meta,.footer,.ticker{
  letter-spacing:.06em;
 }
+
+
+/* TEXT CLEANUP — remove glitch, scanline, outline, glow and decorative text filters */
+body:before{display:none!important;content:none!important}
+body,body *{
+ font-family:"Noto Sans SC",sans-serif!important;
+ text-shadow:none!important;
+ -webkit-text-stroke:0!important;
+ -webkit-text-fill-color:currentColor;
+ font-synthesis:none;
+}
+h1,h2,h3,h4,h5,h6,p,span,em,strong,b,a,button,small,li,label{
+ background-image:none;
+ -webkit-background-clip:border-box!important;
+ background-clip:border-box!important;
+ filter:none!important;
+}
+.hero h1,.hero h1 .outline,.hero h1 .accent,
+.manifesto-copy,.manifesto-copy em,
+.signature-copy h2,.signature-copy h2 span,
+.hero-stamp,.hero-stamp b,.hero-art-label,
+.stage-caption,.stage-coordinate,.cover-art strong,
+.about-visual:after,.contact h2,.metric b,
+.project-hero h1,.project-content h2{
+ text-shadow:none!important;
+ -webkit-text-stroke:0!important;
+ filter:none!important;
+}
+.hero h1 .outline{color:#00f5ff!important;-webkit-text-fill-color:#00f5ff!important}
+.hero h1 .accent{color:#ff38c7!important;-webkit-text-fill-color:#ff38c7!important}
+.manifesto-copy em{color:#ff63d6!important;-webkit-text-fill-color:#ff63d6!important}
+.signature-copy h2 span{color:#00f5ff!important;-webkit-text-fill-color:#00f5ff!important}
+.about-visual:after{
+ background:none!important;
+ -webkit-background-clip:border-box!important;
+ color:#00f5ff!important;
+ -webkit-text-fill-color:#00f5ff!important;
+}
