@@ -7,7 +7,7 @@
 <meta name="description" content="宋俊男的个人作品集。口述史纪录片、校园节目、AI 商业视频与文档自动化实践。">
 <title>宋俊男的作品集｜影像创作与 AI 应用</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='12' fill='%23071319'/%3E%3Ccircle cx='28' cy='28' r='16' fill='%23b4e6ed'/%3E%3Cpath d='M10 38l13-14 8 8 5-4 12 13H10z' fill='%23071319'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
 <a href="#projects" class="skip">跳到作品</a>
@@ -81,29 +81,76 @@
 <footer class="wrap"><span>© 2026 宋俊男</span><a href="#top">返回顶部</a></footer>
 
 <dialog aria-labelledby="viewer-title">
-<div class="viewer-head"><h2 id="viewer-title"></h2><button type="button" aria-label="关闭预览">关闭</button></div>
+<div class="viewer-head"><h2 id="viewer-title"></h2><button id="dismiss" type="button" aria-label="关闭预览">关闭</button></div>
+<div id="modes" hidden><span role="status" id="loading"></span><button type="button" aria-pressed="true">流畅</button><button type="button" aria-pressed="false">高清</button></div>
 <div id="stage"></div><p id="caption"></p>
 </dialog>
 <script>
 const viewer=document.querySelector('dialog'), stage=document.querySelector('#stage'),title=document.querySelector('#viewer-title'),note=document.querySelector('#caption');
+const modes=document.getElementById('modes'), label=document.getElementById('loading');
+const lite=link=>link.href.replace(/\.mp4$/,'-lite.mp4');
+let warm=null, timer;
+function release(v){
+ if(!v)return;
+ v.onplaying=v.onwaiting=v.onerror=v.onloadedmetadata=null;
+ v.pause();v.removeAttribute('src');v.load();
+}
+function hint(link){
+ if(viewer.open||navigator.connection?.saveData||warm?.src===lite(link))return;
+ release(warm);
+ warm=document.createElement('video');warm.playsInline=true;warm.preload='metadata';warm.src=lite(link);
+}
+if(viewer.showModal)document.querySelectorAll('.film').forEach(link=>{
+ link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')timer=setTimeout(()=>hint(link),180)});
+ link.addEventListener('pointerleave',()=>clearTimeout(timer));
+ link.addEventListener('pointerdown',()=>{clearTimeout(timer);hint(link)});
+ link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))hint(link)});
+});
 if (viewer.showModal) document.querySelectorAll('.view').forEach(link=>link.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
- const film=link.classList.contains('film'), media=document.createElement(film?'video':'img');
+ clearTimeout(timer);
+ const film=link.classList.contains('film'), media=film?(warm?.src===lite(link)?warm:document.createElement('video')):document.createElement('img');
+ if(warm!==media)release(warm);
+ warm=null;modes.hidden=!film;
  title.textContent=link.querySelector('img').alt;
  note.textContent=link.dataset.note||'';
- media.src=link.href;
  if(film){
-   media.controls=true;media.playsInline=true;media.preload='metadata';media.poster=link.querySelector('img').src;
+   media.controls=true;media.playsInline=true;media.preload='auto';media.poster=link.querySelector('img').src;
+   media.style.aspectRatio=link.href.endsWith('/night.mp4')?'9/16':'16/9';
    media.setAttribute('aria-label',title.textContent);media.setAttribute('aria-describedby','caption');
-   media.addEventListener('error',()=>{const a=document.createElement('a');a.href=link.href;a.textContent='直接打开视频';note.replaceChildren('播放遇到问题，请稍后重试或',a);});
- }else media.alt=title.textContent;
- stage.replaceChildren(media);viewer.showModal();
- if(film)media.play().catch(()=>{});
+   stage.replaceChildren(media);viewer.showModal();
+   const buttons=[...modes.querySelectorAll('button')];
+   let seq=0,at=0,selected=-1;
+   function setMode(mode,retry=true){
+     if(media.readyState>=1)at=media.currentTime;
+     const play=selected===-1||!media.paused||!!media.error;
+     selected=mode;
+     const n=++seq;
+     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+     label.textContent='正在加载…';note.textContent=link.dataset.note||'';
+     media.onwaiting=()=>label.textContent='正在缓冲…';
+     media.onplaying=()=>label.textContent='';
+     media.onloadedmetadata=()=>{
+       if(at>0)media.currentTime=Math.min(at,media.duration);
+       if(!play)label.textContent='已暂停';
+     };
+     media.onerror=()=>{
+       if(retry){setMode(1-mode,false);return}
+       label.textContent='加载失败';
+       const a=document.createElement('a');a.href=link.href;a.textContent='直接打开高清版';note.replaceChildren('连接中断，请重试或',a);
+     };
+     const src=mode?link.href:lite(link);
+     if(media.src!==src||media.error)media.src=src;
+     if(play)media.play().catch(()=>{if(seq===n&&!media.error&&viewer.open)label.textContent='请点播放'});
+   }
+   buttons.forEach((b,i)=>b.onclick=()=>{if(i!==selected||media.error)setMode(i)});
+   setMode(0);
+ }else{media.src=link.href;media.alt=title.textContent;stage.replaceChildren(media);viewer.showModal()}
 }));
-viewer.querySelector('button').onclick=()=>viewer.close();
+document.getElementById('dismiss').onclick=()=>viewer.close();
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
-viewer.addEventListener('close',()=>{const v=stage.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}stage.replaceChildren()});
+viewer.addEventListener('close',()=>{release(stage.querySelector('video'));stage.replaceChildren();modes.querySelectorAll('button').forEach(b=>b.onclick=null)});
 
 const entries = [...document.querySelectorAll('details')];
 function reveal() {

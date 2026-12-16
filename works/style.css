@@ -109,6 +109,11 @@ body:has(dialog[open]){overflow:hidden}
 .viewer-head button{font-size:.95rem;padding:.6rem;background:none;color:var(--snow);border:none;min-height:44px;min-width:60px;cursor:pointer;touch-action:manipulation}
 .viewer-head button:hover, .viewer-head button:focus-visible{background:#234554}
 #stage{background:#020609}
+#modes:not([hidden]){display:flex;align-items:center;padding:0 16px 9px;gap:5px}
+#modes button{font:inherit;font-size:.9rem;min-height:40px;padding:0 16px;color:var(--fog);border:1px solid #324650;background:none;border-radius:22px;cursor:pointer;touch-action:manipulation}
+#modes button[aria-pressed=true]{color:#071319;background:#b4e6ed;border-color:#b4e6ed}
+#loading{margin-right:auto;font-size:.86rem;color:var(--fog)}
+#stage video{max-height:58vh;max-height:58svh}
 #stage>*{display:block;margin:auto;width:100%;max-height:70vh;max-height:70svh;object-fit:contain}
 #caption:not(:empty){padding:1em 1.25em;line-height:1.6;color:var(--fog)}
 #caption a{text-decoration:underline}
