@@ -103,9 +103,29 @@ function hint(link){
 if(viewer.showModal)document.querySelectorAll('.film').forEach(link=>{
  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')timer=setTimeout(()=>hint(link),180)});
  link.addEventListener('pointerleave',()=>clearTimeout(timer));
- link.addEventListener('pointerdown',()=>{clearTimeout(timer);hint(link)});
+ link.addEventListener('pointerdown',e=>{clearTimeout(timer);if(e.pointerType==='mouse')hint(link)});
  link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))hint(link)});
 });
+if(viewer.showModal&&matchMedia('(pointer:coarse)').matches&&'IntersectionObserver' in window&&!navigator.connection?.saveData&&!['slow-2g','2g'].includes(navigator.connection?.effectiveType)){
+ const visible=new Set(),seen=new WeakSet();
+ let idle;
+ const observer=new IntersectionObserver(changes=>{
+   for(const entry of changes){
+     if(entry.intersectionRatio>=.5)visible.add(entry.target);
+     else visible.delete(entry.target);
+   }
+   clearTimeout(idle);
+   idle=setTimeout(()=>{
+     if(viewer.open||document.hidden||[...visible].some(link=>warm?.src===lite(link)))return;
+     const distance=link=>{const rect=link.getBoundingClientRect();return Math.abs(rect.top+rect.height/2-innerHeight/2)};
+     const link=[...visible].sort((a,b)=>distance(a)-distance(b))[0];
+     if(link&&!seen.has(link)){
+       seen.add(link);hint(link);
+     }
+   },450);
+ },{threshold:[0,.5]});
+ document.querySelectorAll('.film').forEach(link=>observer.observe(link));
+}
 if (viewer.showModal) document.querySelectorAll('.view').forEach(link=>link.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
