@@ -150,4 +150,24 @@ details.is-hidden{display:none}
 @media(max-width:960px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1rem}}
 @media(max-width:660px){.proof-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.proof-card{padding:.85rem .9rem}.case-grid{grid-template-columns:1fr}.work-head{align-items:flex-start}}
 
+/* Multi-track Hub & Dedicated Portfolio Pages */
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
+.hub-card{display:flex;flex-direction:column;justify-content:space-between;background:#0b1d26;border:1px solid var(--line);border-radius:8px;padding:1.6rem 1.5rem;transition:border-color .25s ease,transform .25s ease,background .25s ease}
+.hub-card:hover,.hub-card:focus-visible{border-color:var(--shine);background:#0e2530;transform:translateY(-3px);color:var(--snow)}
+.hub-kicker{font-size:.8rem;letter-spacing:.14em;color:var(--shine);margin-bottom:.65rem}
+.hub-card h3{font-family:var(--book);font-size:1.55rem;font-weight:500;color:var(--snow);margin:0 0 .7rem;line-height:1.35}
+.hub-card p{font-size:.94rem;color:var(--fog);line-height:1.72;margin:0 0 1.25rem}
+.hub-meta{font-size:.82rem;color:#8ab6c4;border-top:1px solid #1e3540;padding-top:.85rem;margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.hub-arrow{color:var(--shine);font-weight:600}
+.sub-cover{min-height:auto;padding:132px 0 56px;background:radial-gradient(circle at 82% 20%,#123747 0%,#071319 62%);border-bottom:1px solid var(--line)}
+.sub-cover h1{font-size:clamp(2.4rem,4.4vw,4.1rem);margin:.25em 0 .3em 0;text-shadow:none}
+.sub-desc{max-width:44rem;font-size:1.05rem;line-height:1.8;color:var(--fog);margin-top:.6rem}
+.track-switch{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
+.track-pill{display:inline-flex;align-items:center;padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);background:#0b1c24;color:var(--fog);font-size:.86rem;transition:all .2s ease}
+.track-pill:hover,.track-pill:focus-visible{border-color:var(--shine);color:var(--snow)}
+.track-pill.active{background:var(--shine);color:#061319;border-color:var(--shine);font-weight:600}
+@media(max-width:960px){.hub-grid{grid-template-columns:1fr}}
+@media(max-width:660px){.sub-cover{padding:96px 0 38px}.hub-card{padding:1.25rem}}
+
+
 
