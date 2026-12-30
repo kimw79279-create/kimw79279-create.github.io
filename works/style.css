@@ -96,7 +96,7 @@ figcaption{margin-top:.95rem;display:flex;align-items:center;justify-content:spa
 figcaption h3{color:var(--snow);font-size:clamp(1.2rem,2vw,1.6rem);font-family:var(--book);font-weight:500;margin:0}
 .chapter{font-family:var(--book);font-size:1.9rem;font-weight:500;margin:4rem 0 0}
 #film,#design,#writing,#work{scroll-margin-top:40px}
-#work{margin-top:6rem}
+.article strong{color:var(--snow);font-weight:600}
 .posters img{aspect-ratio:2/3}
 .samples{align-items:center;margin:1.5rem 0}
 .article h4{font-weight:500;font-size:1.08rem;color:var(--snow)}
