@@ -170,13 +170,17 @@ footer{padding:24px 0;display:flex;justify-content:space-between;align-items:cen
             <small>SCENARIO 01 · 门店接待演练</small>
             <strong>顾客赶时间且不想留电话，直接问落地总价</strong>
           </button>
-          <button type="button" class="sc-btn" role="tab" aria-selected="false" data-sc="vague">
-            <small>SCENARIO 02 · 7 单商业定制实战</small>
-            <strong>客户只说“想要有质感”，具体要求很模糊</strong>
+          <button type="button" class="sc-btn" role="tab" aria-selected="false" data-sc="winter">
+            <small>SCENARIO 02 · 新能源顾问演练</small>
+            <strong>顾虑北方冬季续航衰减与家里装桩麻烦</strong>
+          </button>
+          <button type="button" class="sc-btn" role="tab" aria-selected="false" data-sc="fmcg">
+            <small>SCENARIO 03 · 终端渠道拜访演练</small>
+            <strong>便利店老板担心新品动销慢、不愿给冰柜排面</strong>
           </button>
           <button type="button" class="sc-btn" role="tab" aria-selected="false" data-sc="enterprise">
-            <small>SCENARIO 03 · 中国移动在岗项目</small>
-            <strong>大客户多轮审核打回，细节规范极其严格</strong>
+            <small>SCENARIO 04 · 企业客户实战复盘</small>
+            <strong>甲方需求模糊或多轮审核打回，细节要求极严</strong>
           </button>
         </div>
 
@@ -194,6 +198,56 @@ footer{padding:24px 0;display:flex;justify-content:space-between;align-items:cen
           </div>
           <div class="takeaway" id="sc-takeaway"><b>核心原则：</b>用透明清单建立第一份信任，把“硬推销”变成“帮对方算清账”。</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">PRACTICAL DELIVERABLE · 方法论沉淀</div>
+          <h2>从模糊需求到验收：客户沟通四步核对表</h2>
+        </div>
+        <p>结合 7 单独立商业项目对接、省高院窗口答疑及中国移动在岗修改经历沉淀的通用沟通框架，可直接复用于大客户跟进与门店顾问场景。</p>
+      </div>
+      <div style="overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:4px">
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem;text-align:left">
+          <thead>
+            <tr style="border-bottom:2px solid var(--navy);background:var(--paper)">
+              <th style="padding:14px 16px;color:var(--navy);white-space:nowrap">阶段</th>
+              <th style="padding:14px 16px;color:var(--navy)">常见卡点</th>
+              <th style="padding:14px 16px;color:var(--navy)">我的具体做法</th>
+              <th style="padding:14px 16px;color:var(--navy);white-space:nowrap">给客户的交付物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--line)">
+              <td style="padding:14px 16px;font-weight:700;color:var(--accent)">01 初次建联</td>
+              <td style="padding:14px 16px;color:var(--muted)">客户戒备心强，只问价格或匆匆离开</td>
+              <td style="padding:14px 16px;color:var(--ink)">先回应对方最急迫的问题，不强行索要隐私信息，把已确认与待确认项分开写清</td>
+              <td style="padding:14px 16px;color:var(--navy);font-weight:600">一页透明核对单</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--line)">
+              <td style="padding:14px 16px;font-weight:700;color:var(--accent)">02 需求对齐</td>
+              <td style="padding:14px 16px;color:var(--muted)">客户表述抽象（如“有质感”“大气”）</td>
+              <td style="padding:14px 16px;color:var(--ink)">用 2–3 个具象参考样片/方案做选择题，锁定“一定要”和“绝对不要”的红线</td>
+              <td style="padding:14px 16px;color:var(--navy);font-weight:600">风格与标准确认表</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--line)">
+              <td style="padding:14px 16px;font-weight:700;color:var(--accent)">03 过程反馈</td>
+              <td style="padding:14px 16px;color:var(--muted)">多方修改意见分散、容易漏改或反复返工</td>
+              <td style="padding:14px 16px;color:var(--ink)">把零散消息汇总为逐条修改清单，改完后逐项勾选回传，降低客户复核成本</td>
+              <td style="padding:14px 16px;color:var(--navy);font-weight:600">修改对照回执</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;font-weight:700;color:var(--accent)">04 节点闭环</td>
+              <td style="padding:14px 16px;color:var(--muted)">交完材料/成片后失联，后续衔接断档</td>
+              <td style="padding:14px 16px;color:var(--ink)">明确告知下一步时间节点与联系人，留存归档记录，保持克制但清晰的跟进节奏</td>
+              <td style="padding:14px 16px;color:var(--navy);font-weight:600">验收确认与下一步计划</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -272,17 +326,23 @@ const scenarios = {
     step2: '和顾客一起看当天官方配置价，把保险、上牌和适用税费单列；没核实的项目直接标明“待确认”，让他拍下清单带走。等对方愿意多聊时，再顺势了解充电条件与试驾意向。',
     takeaway: '<b>核心原则：</b>用透明清单建立第一份信任，把“硬推销”变成“帮对方算清账”。'
   },
-  vague: {
-    quote: '“我想要一条有质感的宣传片，具体怎么拍你看着办。”',
-    step1: '“有质感”在每个人脑海里完全不同，如果直接开工大概率返工。先不急着出初稿，而是先帮客户把抽象形容词翻译成看得见的画面标准。',
-    step2: '先找 2–3 条不同节奏与色调的参考样片，请对方指出“喜欢哪一段、不想像哪一种”；涉及人物出镜时先确认正面图、三视图与细节图，锁定共识后再推进制作与交付。',
-    takeaway: '<b>实战结果：</b>用前置对齐大幅降低沟通偏差，累计独立完成 7 单商业视频交付验收。'
+  winter: {
+    quote: '“太原冬天这么冷，电动车续航会不会打对折？家里老小区装桩也麻烦。”',
+    step1: '北方用户的核心顾虑不是参数，而是“日常通勤和过年回老家会不会焦虑”。先问清楚他每天单程通勤公里数、单周出行频率以及公司/家附近 3 公里内有没有快充或换电站。',
+    step2: '不盲目吹嘘标称续航，而是按冬季实际达成率帮他算“一周充几次电”；对比有无家充的补能时间成本，邀请对方预约一次 20 分钟真实道路试驾，亲身体验冬季空调能耗与驾驶感受。',
+    takeaway: '<b>核心原则：</b>坦诚面对北方气候限制，用“通勤场景算账 + 真实试驾体验”替代空口承诺。'
+  },
+  fmcg: {
+    quote: '“我这冰柜位置紧得很，新品放进去卖不动，占地方还压资金。”',
+    step1: '便利店/社区店老板最看重两件事：单格货架的周转效率和毛利空间，绝不会因为“品牌大”就腾位置。先观察店里现有饮品结构和周边客群（学生/上班族/社区家庭），再开口切入。',
+    step2: '不一口气要求大面积铺货，先争取核心视觉位 1–2 个 SKU 试销（如主推无糖气泡水或电解质水），主动帮忙整理冰柜陈列、贴清价格签，并约定 7 天后回访复盘动销情况，用真实补货节奏换取后续扩面。',
+    takeaway: '<b>核心原则：</b>先帮终端老板降低试错成本、把排面理顺，再用动销事实谈更大合作。'
   },
   enterprise: {
     quote: '“这一版地域感不够强，人物出镜范围和旁白节奏再调一轮。”',
-    step1: '企业客户审核意见往往分散在多条消息里，口头答应容易漏改。先把所有反馈整理成“旁白—镜头—声音”逐项对照表，区分必改红线与优化项。',
+    step1: '企业客户审核意见往往分散在多条消息里，口头答应容易漏改。先把所有反馈整理成“旁白—镜头—声音”逐项对照表，区分必改红线与优化项（同时在 7 单独立定制中也先用参考样片锁定预期）。',
     step2: '针对中国移动《小寒》项目，把“沿途晴朗”从静态远景换成阳光落在路面的行进镜头，逐句核对字幕并替换重复画面，每轮提交都附清晰修改说明方便客户快速复核。',
-    takeaway: '<b>实战结果：</b>《小寒》经多轮修改顺利通过客户终审，并同步推进《腊八》《立春》制作。'
+    takeaway: '<b>实战结果：</b>《小寒》经多轮修改顺利通过终审，并累计独立完成 7 单商业视频交付验收。'
   }
 };
 const btns = [...document.querySelectorAll('.sc-btn')];

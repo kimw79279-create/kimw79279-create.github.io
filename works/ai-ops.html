@@ -218,6 +218,39 @@ footer{padding:24px 0;display:flex;justify-content:space-between;font-size:.84re
     </div>
   </section>
 
+  <section id="prompt-spec" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">PROMPT ARCHITECTURE &amp; FAILURE ANALYSIS</div>
+          <h2>AIGC 结构化 Prompt 框架与防翻车对照表</h2>
+        </div>
+        <p>从 7 单独立商业视频与中国移动节气项目中总结的提示词写法与常见生成缺陷处理策略，确保生成结果可控、可交付。</p>
+      </div>
+
+      <div class="qa-grid" style="margin-top:0">
+        <div class="qa-main">
+          <div class="eyebrow" style="margin-bottom:10px">5-PART PROMPT TEMPLATE · 商业分镜提示词标准结构</div>
+          <pre style="margin:0;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:.82rem;color:#e4e4e7;line-height:1.8;white-space:pre-wrap">[01 主体与角色锚点] 绑定正面图 / 三视图特征（服装、年龄、发色不变）
+[02 景别与运镜动态] 明确特写/中景/跟拍，避免静态空镜（如：低角度跟拍阳光落路面）
+[03 光线与色彩基调] 统一色温与季节氛围，与前后镜头衔接一致
+[04 地域与品牌元素] 嵌入指定地域特征或品牌视觉约束，剔除违和元素
+[05 负向排除清单]   排除多余人物入镜、画面畸变、文字乱码与重复构图</pre>
+          <p style="margin-top:14px">在扣子（Coze）+ Python 文档工作流中，同样坚持“先定输入输出边界、中间用确定性脚本处理格式、末端用人工抽检兜底”的三层防线，避免纯大模型输出飘移。</p>
+        </div>
+        <div class="qa-steps">
+          <h4>FAILURE → FIX · 常见生成缺陷处理对照</h4>
+          <ol>
+            <li><strong>跨镜头人物“变脸”：</strong>先生成正面图、三视图与细节图作为统一参考基准，再逐镜生成。</li>
+            <li><strong>画面与旁白情绪脱节：</strong>如“沿途晴朗”不给静态远景，改为具象行进感镜头（阳光落路面）。</li>
+            <li><strong>多镜头素材高度雷同：</strong>拆解分镜表时强制错开景别与机位，成片前通看替换重复片段。</li>
+            <li><strong>文档工作流格式错乱：</strong>把排版与字段提取交给修改后的 Python 节点，输出后回原稿抽检。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="sec" style="border-bottom:none">
     <div class="wrap">
       <div class="contact-strip">
